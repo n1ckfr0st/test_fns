@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=1440">
+<title>Тестовое задание — продуктовый дизайнер — прототип аналитической системы «Вектор»</title>
+<style>
+:root{--ink:#1d2733;--mut:#5d6b7a;--line:#dde2e8;--bg:#f5f6f8;--card:#fff;--ac:#0f5c6e;--acl:#e3f0f3;--warn:#9a6212;--warnl:#fbf1de;--red:#b4372d;--redl:#fbe9e7;--ok:#2f7d4f}
+*{box-sizing:border-box}body{margin:0;background:#e9ecf0;color:var(--ink);font:14px/1.5 "Segoe UI",Inter,Roboto,Arial,sans-serif}
+.page{width:1440px;margin:0 auto;padding:24px 0 60px}
+.hdr{display:flex;gap:32px;align-items:baseline;padding:0 0 16px;border-bottom:2px solid var(--ink);margin-bottom:20px}
+.hdr h1{font-size:22px;margin:0;flex:1}.hdr span{color:var(--mut)}.hdr b{color:var(--ink);border-bottom:1px dashed var(--mut);padding:0 2px}
+h2{font-size:18px;margin:34px 0 10px}
+.frame{position:relative;width:1440px;height:900px;background:var(--bg);border:1px solid #b9c1ca;display:flex;overflow:hidden}
+.side{width:232px;background:#14303a;color:#cfe0e5;padding:20px 14px;flex:none}
+.side .logo{font-weight:700;font-size:16px;color:#fff;margin-bottom:2px}.side small{color:#8fb0b9}
+.side a{display:block;padding:9px 12px;border-radius:6px;margin-top:6px;cursor:pointer;color:#cfe0e5}
+.side a.on,.side a:hover{background:#1f4552;color:#fff}
+.main{flex:1;overflow:auto;padding:24px 32px 40px}
+.bar{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin-bottom:14px}
+.pill{padding:2px 9px;border-radius:10px;background:#e8ebef}.pill.w{background:var(--warnl);color:var(--warn)}.pill.g{background:#e1f1e8;color:var(--ok)}
+h3{margin:0 0 8px;font-size:16px}
+.ask{display:flex;gap:8px}.ask input{flex:1;padding:13px 15px;font-size:15px;border:1px solid #b9c1ca;border-radius:8px;background:#fff}
+button{font:inherit;cursor:pointer;border-radius:7px;border:1px solid var(--ac);background:var(--ac);color:#fff;padding:9px 16px}
+button.sec{background:#fff;color:var(--ac)}button.sm{padding:4px 10px;font-size:13px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f2b94b;outline-offset:1px}
+.qs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:13px 15px;cursor:pointer;text-align:left}
+.q:hover{border-color:var(--ac)}.q b{display:block;margin-bottom:2px}.q span{color:var(--mut);font-size:13px}
+.cols{display:flex;gap:22px;align-items:flex-start}.left{flex:1;min-width:0}.right{width:340px;flex:none;position:sticky;top:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin-bottom:14px}
+.ans{font-size:17px;line-height:1.45;border-left:4px solid var(--ac)}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}.k i{font-style:normal;color:var(--mut);font-size:12.5px;display:block}
+.k strong{font-size:24px;display:block;margin:2px 0}.k small{color:var(--mut)}.k.kr strong{color:var(--red)}.k.kw strong{color:var(--warn)}
+.row{display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:center;margin:5px 0}.row>span{font-size:13px}
+.bw{display:flex;align-items:center;gap:8px;margin:2px 0}.bt{height:14px;border-radius:2px;min-width:2px}.bw em{font-style:normal;font-size:12.5px;color:var(--mut);white-space:nowrap}
+.a{background:var(--ac)}.b{background:#a9b6c2}.r{background:var(--red)}.h{background:repeating-linear-gradient(45deg,#d9a441 0 4px,#f7e6bf 4px 8px)}
+.lg{display:flex;gap:16px;font-size:12.5px;color:var(--mut);margin-top:8px}.lg i{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:5px;border-radius:2px}
+ol.c{margin:0;padding-left:20px}ol.c li{margin:0 0 9px}
+.ref{display:inline-block;font-size:12px;padding:0 7px;border-radius:9px;background:var(--acl);color:var(--ac);text-decoration:none;cursor:pointer;margin-left:4px;border:1px solid #bfdbe2}
+.ref:hover{background:#cfe6ec}
+.dq{background:var(--warnl);border:1px solid #ecd49c;color:#5e3d08;border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:13.5px}
+.dq div+div{margin-top:4px}
+.con{border:1px dashed #8aa4ad;border-radius:8px;padding:14px 16px;margin-bottom:14px;background:#fbfdfd}
+.con h3{font-size:15px}.con .it{padding:8px 0;border-top:1px solid var(--line)}.con .it:first-of-type{border-top:0}.con small{color:var(--mut);display:block}
+.chat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px}
+.th{max-height:330px;overflow:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.m{padding:8px 11px;border-radius:9px;font-size:13.5px;max-width:92%}.m.u{background:var(--ac);color:#fff;align-self:flex-end}.m.s{background:#eef1f4}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.chip{padding:5px 11px;border:1px solid var(--ac);color:var(--ac);background:#fff;border-radius:14px;font-size:13px;cursor:pointer}.chip:hover{background:var(--acl)}
+.chat .ask input{padding:8px 10px;font-size:13.5px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--mut);font-weight:600;font-size:12.5px}
+td.g{color:#8a96a3}
+.tb{display:flex;gap:10px;align-items:center;margin-bottom:14px}.tb h2{margin:0;flex:1;font-size:19px}
+.dr{position:absolute;top:0;right:0;bottom:0;width:460px;background:#fff;border-left:1px solid #b9c1ca;box-shadow:-8px 0 24px rgba(0,0,0,.12);padding:20px 22px;overflow:auto;transform:translateX(105%);transition:transform .2s}
+.dr.o{transform:none}.dr h3{margin-right:60px}.dr .x{position:absolute;top:14px;right:16px}.dr p{margin:8px 0}.dr .f{background:var(--bg);padding:8px 10px;border-radius:6px;font-size:13px}
+.md{position:absolute;inset:0;background:rgba(20,48,58,.45);display:none;align-items:center;justify-content:center}.md.o{display:flex}
+.md .bx{background:#fff;border-radius:10px;padding:22px 24px;width:460px}.md label{display:block;margin:12px 0 4px;font-size:13px;color:var(--mut)}.md input,.md select{width:100%;padding:8px 10px;font:inherit;border:1px solid #b9c1ca;border-radius:6px}
+.md .ac{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+.toast{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:#14303a;color:#fff;padding:10px 18px;border-radius:8px;display:none}.toast.o{display:block}
+.empty{padding:22px;color:var(--mut);text-align:center}
+.doc{background:#fff;border:1px solid var(--line);padding:22px 28px;font-size:14px}.doc h3{margin:16px 0 4px;font-size:15px}.doc ul{margin:4px 0;padding-left:20px}.doc li{margin:2px 0}
+.doc.two{columns:2;column-gap:36px}.doc.two h3{break-after:avoid}.doc.two>*{break-inside:avoid}
+</style></head><body><div class="page">
+
+<div class="hdr"><h1>Тестовое задание: продуктовый дизайнер (UX/UI)</h1>
+<span>ФИО: <b contenteditable>Николай Морозов</b></span><span>Дата: <b contenteditable>18.12.2026</b></span><span>Затрачено: <b contenteditable>≈ 2 ч, с использованием ИИ</b></span></div>
+
+<h2 style="margin-top:0">1. Прототип</h2>
+<div class="frame" id="fr">
+ <nav class="side"><div class="logo">Вектор · Аналитика</div><small>Финансовая служба группы</small>
+  <a id="n-home" class="on" tabindex="0">Задать вопрос</a><a id="n-rep" tabindex="0">Отчёты</a></nav>
+ <section class="main" id="main"></section>
+ <aside class="dr" id="dr" aria-live="polite"></aside>
+ <div class="md" id="md"><div class="bx"><h3>Сохранить как отчёт</h3>
+  <label>Название</label><input id="s-name"><label>Обновление данных</label><select id="s-fr"><option>Вручную</option><option>Ежемесячно, после закрытия периода</option></select>
+  <label>Кто видит</label><select id="s-ac"><option>Только я</option><option>Финансовая служба группы</option><option>Директора компаний</option></select>
+  <div class="ac"><button class="sec" id="s-x">Отмена</button><button id="s-ok">Сохранить отчёт</button></div></div></div>
+ <div class="toast" id="ts"></div>
+</div>
+
+<h2>2. Описание для разработки</h2>
+<div class="doc two">
+<h3>Экраны (4 + панель и окно)</h3><ul>
+<li><b>Вопрос:</b> строка запроса, 5 примеров, статус данных по компаниям.</li>
+<li><b>Ответ:</b> краткий ответ, 4 показателя, график, выводы со ссылками на основание, предупреждения о данных, блок «Что можно рассмотреть»; справа диалог с чипами уточнений.</li>
+<li><b>Основание</b> (панель справа): таблица исходных значений, формула, источник, свежесть, полнота.</li>
+<li><b>Отчёты:</b> «Типовые» и «Аналитические» — отдельные таблицы. <b>Окно сохранения:</b> название, обновление, доступ.</li></ul>
+<h3>Логика</h3><ul>
+<li>Запрос → распознавание намерения → выбор показателей → расчёт на сервере → ответ. Если намерение не распознано, система не отвечает наугад: предлагает ближайшие вопросы.</li>
+<li>Уточнение — это новая версия ответа к тому же запросу (фильтр или период), история уточнений хранится в диалоге.</li>
+<li>Отчёт хранит запрос, параметры уточнений, снимок результата и время данных. «Обновить» пересчитывает по свежим данным и перепроверяет правила.</li>
+<li>Типовые отчёты не меняются и не заменяются.</li></ul>
+<h3>Правила и проверки</h3><ul>
+<li>Каждый вывод имеет ≥1 ссылку на основание; вывод без основания не показывается.</li>
+<li>Неполный период (Агро: июль—август): компания исключается из сравнений периодов, показывается отдельно с пометкой. Не экстраполируем и не заполняем нулями; «0*» не равно «нет».</li>
+<li>Устаревшие данные (&gt;7 дней, Логистик — 12): показываем, но с предупреждением и датой.</li>
+<li>Разовые события (отсрочка Пром, 38 млн ₽) вычитаются из базового сравнения; в уточнении можно вернуть. Значение обоих вариантов видно.</li>
+<li>Причинная связь маркируется: «подтверждено данными» / «вероятная причина». Нужна дата и значение в источнике; иначе только вероятная.</li>
+<li>Контроль сходимости: рост ДЗ = выручка − поступления по каждой компании; расхождение — ошибка данных, ответ блокируется предупреждением.</li>
+<li>Рекомендации — только в формате «рассмотреть», с основанием и недостающими данными; решение фиксирует пользователь («В работу» / «Не актуально»).</li></ul>
+<h3>Состояния</h3><ul>
+<li>Загрузка (скелетон, не более 10 с, затем ошибка с «Повторить»); ответ; ответ с предупреждениями; нет данных по запросу; вопрос не распознан; ошибка расчёта.</li>
+<li>Отчёт: актуален / данные неполные / данные устарели / идёт обновление / ошибка обновления.</li></ul>
+<h3>Критерии готовности</h3><ul>
+<li>Все 5 вопросов дают цифры из таблицы, проверено автотестом на исходных данных (в т.ч. 49 млн недоплаты, 2,7 млн пеней, +288 млн выручки без Агро).</li>
+<li>В каждом ответе есть краткий вывод, показатели, график, основание у каждого вывода.</li>
+<li>Уточнение и сохранение работают без перезагрузки; сохранённый отчёт открывается из «Отчётов» и обновляется.</li>
+<li>Предупреждения по Агро, Логистик и Пром отображаются во всех затронутых ответах.</li>
+<li>Клавиатурная навигация, контраст ≥ 4,5:1, ширина 1440 px.</li></ul>
+</div>
+
+<h2>3. Пожелание финансового директора</h2>
+<div class="doc"><p>Прямые команды вида «ограничить отгрузки Меридиану» не делаю. Данных для такого решения не хватает: нет договора, лимита и истории платежей Меридиана, маржи, доли в обороте; к тому же на одном из двух случаев (Строй) доля Меридиана в данных не указана. Ошибочная команда стоит дороже, чем лишний график.</p>
+<p>Вместо этого в ответах есть блок «Что можно рассмотреть»: вариант действия, на чём он основан, чего не хватает, чтобы решить, и кнопки «В работу» / «Не актуально». Так ФД получает не только график, а следующий шаг, решение остаётся за ним. Реализовано в вопросах 1 и 5.</p></div>
+
+<h2>4. Отклонённые варианты</h2>
+<div class="doc"><ul>
+<li><b>Чат без структурированного экрана:</b> главное нельзя считать сразу, цифры теряются в тексте; выбран фиксированный макет ответа плюс диалог для уточнений.</li>
+<li><b>Достроить данные Агро до полного квартала (экстраполяция):</b> придумывает цифру, на которой ФД может принять решение; выбрано исключение из сравнения с явной пометкой.</li>
+<li><b>Единый «светофор риска» по компаниям:</b> прячет основание и требует порогов, которых в задании нет; выбраны конкретные показатели со ссылками на данные.</li></ul></div>
+
+</div>
+<script>
+const D=[['Вектор-Пром',820,860,845,140,155,70,112,112,0],['Вектор-Торг',610,825,590,95,330,60,74,41,1.9],['Вектор-Логистик',230,245,238,40,47,25,27,27,0],['Вектор-Сервис',85,88,86,12,14,8,9,9,0],['Вектор-Строй',390,405,330,120,195,42,46,30,0.8],['Вектор-Агро',160,115,110,30,35,21,14,14,0]];
+const C=D.slice(0,5),AG=D[5];
+const f=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:1}),sg=n=>(n>0?'+':'')+f(n);
+const $=id=>document.getElementById(id);
+function tbl(h,r,gr){return '<table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+r.map((x,i)=>'<tr>'+x.map(c=>'<td'+(gr&&i==r.length-1?' class="g"':'')+'>'+c+'</td>').join('')+'</tr>').join('')+'</table>'}
+const SRC='Исходные данные задания, таблица показателей, III кв. 2026';
+const EV={
+e1:{s:'Выручка и поступления',t:'Выручка и поступления, III кв., млн ₽',tag:['Полные, без Агро','g'],body:tbl(['Компания','Выручка','Поступл.','Разница','Δ ДЗ'],[...C.map(d=>[d[0],d[2],d[3],d[2]-d[3],d[5]-d[4]]),['Вектор-Агро (июль–авг.)',115,110,5,5]],1)+'<p class="f">Сходится: выручка − поступления = рост ДЗ по каждой компании. Итого без Агро: 2 423 − 2 089 = 334.</p>'},
+e2:{s:'Дебиторка',t:'Дебиторская задолженность, млн ₽',tag:['Полные, без Агро','g'],body:tbl(['Компания','30.06','30.09','Δ'],[...C.map(d=>[d[0],d[4],d[5],d[5]-d[4]]),['Вектор-Агро (неполные)',30,35,5]],1)+'<p class="f">Вектор-Торг: 65 % ДЗ на 30.09 — ООО «Меридиан» = 0,65 × 330 = 214,5 млн ₽. По Вектор-Строй доля Меридиана в данных не указана.</p>'},
+e3:{s:'Налоги к уплате и уплачено в срок',t:'Налоги к уплате и уплачено в срок, III кв., млн ₽',tag:['Полные, без Агро','g'],body:tbl(['Компания','К уплате','В срок','Не в срок'],[...C.map(d=>[d[0],d[7],d[8],d[7]-d[8]]),['Вектор-Агро (июль–авг.)',14,14,'нет данных']],1)+'<p class="f">Итого без Агро: к уплате 268, в срок 219, не в срок 49.</p>'},
+e4:{s:'Пени',t:'Пени за III кв., млн ₽',tag:['Агро: неполные','w'],body:tbl(['Компания','Пени'],[...C.map(d=>[d[0],f(d[9])]),['Вектор-Агро (0*, нет сентября)','нет данных']],1)+'<p class="f">Итого по пяти компаниям: 1,9 + 0,8 = 2,7.</p>'},
+e5:{s:'Налоги II и III кв.',t:'Налоги к уплате, млн ₽',tag:['Разовый платёж Пром','w'],body:tbl(['Компания','II кв.','III кв.','Δ'],[...C.map(d=>[d[0],d[6],d[7],d[7]-d[6]]),['Вектор-Агро (июль–авг.)',21,14,'не сопост.']],1)+'<p class="f">В III кв. Вектор-Пром (112) включены 38 млн ₽ — разовое плановое погашение отсрочки 2025 года. Без него 74, рост +4.</p>'},
+e6:{s:'Выручка II и III кв.',t:'Выручка, млн ₽',tag:['Агро: неполные','w'],body:tbl(['Компания','II кв.','III кв.','Δ','Δ %'],[...C.map(d=>[d[0],d[1],d[2],d[2]-d[1],sg(Math.round((d[2]/d[1]-1)*1000)/10)+' %']),['Вектор-Агро (июль–авг.)',160,115,'не сопост.','—']],1)+'<p class="f">Итого без Агро: 2 135 → 2 423 (+288, +13,5 %).</p>'},
+e7:{s:'Условия Меридиана',t:'Условия отгрузки ООО «Меридиан»',tag:['Из доп. сведений','g'],body:'<p>С июля 2026 года Вектор-Торг отгружает Меридиану с отсрочкой платежа <b>90 дней вместо 30</b>.</p><p>Вектор-Строй: основной заказчик — тот же Меридиан.</p><p class="f">Совпадение по времени с ростом ДЗ — основание для версии «вероятная причина». Данных о платежной дисциплине Меридиана нет.</p>'},
+e8:{s:'Агро: неполные данные',t:'Вектор-Агро — данные за III кв. неполные',tag:['Неполные','w'],body:'<p>Данные за сентябрь не поступили. Показатели III кв. приведены за июль—август (2 месяца против 3 во II кв.).</p><p class="f">Правило: сравнивать с II кв. нельзя, в итоги по группе не включается; «0*» по пеням означает «нет данных», а не «нет пеней».</p>'},
+e9:{s:'Логистик: данные 12 дн.',t:'Вектор-Логистик — данные устарели',tag:['Устарели: 12 дней','w'],body:'<p>Последнее обновление 12 дней назад.</p><p class="f">Цифры включены в ответ с предупреждением. Вклад компании в выводы мал (рост ДЗ +7, налоги в срок).</p>'}
+};
+const ref=(...k)=>k.map(x=>'<a class="ref" tabindex="0" data-e="'+x+'">'+EV[x].s+'</a>').join('');
+function bars(rows,leg,max){max=max||Math.max(...rows.flatMap(r=>r.b.map(x=>x.v)));return rows.map(r=>'<div class="row"><span>'+r.l+'</span><div>'+r.b.map(x=>'<div class="bw"><div class="bt '+x.c+'" style="width:'+Math.max(x.v/max*78,.5)+'%"></div><em>'+(x.t||f(x.v))+'</em></div>').join('')+'</div></div>').join('')+'<div class="lg">'+leg.map(l=>'<span><i class="'+l[0]+'"></i>'+l[1]+'</span>').join('')+'</div>'}
+const N=n=>n.replace('Вектор-','');
+const DQ_AG='<b>Вектор-Агро</b> — данные только за июль–август. Исключена из сравнений и итогов. '+ref('e8');
+const DQ_LG='<b>Вектор-Логистик</b> — данные обновлялись 12 дней назад. '+ref('e9');
+const CON1={h:'Что можно рассмотреть — решение за вами',items:[['Пересмотреть условия отсрочки Меридиана (90 дней вместо 30) или лимит отгрузок.','Основание: 65 % ДЗ Торга, отсрочка с июля; рост ДЗ Торга +235.','Не хватает: договор, кредитный лимит и история платежей Меридиана, маржа по контракту.',['e2','e7']],['Свести график налоговых платежей Торга и Строя с графиком поступлений.','Основание: недоплата в срок 33 и 16 млн ₽, пени 2,7.','Не хватает: календарь платежей и остатки на счетах.',['e3','e4']]]};
+const Qs=[
+{q:'Почему в III квартале нам не хватило средств на уплату налогов в срок, хотя выручка выросла?',t:'Нехватка средств на налоги',s:'Выручка выросла, но деньги не пришли: покупатели платят медленнее. Дебиторка (без Агро) выросла на 334 млн ₽, из них 235 — у Вектор-Торг. Торг и Строй не доплатили налоги в срок на 49 млн ₽.',
+ k:[['Выручка, без Агро','2 423','+13,5 % к II кв.'],['Поступления','2 089','86 % от выручки'],['Рост ДЗ','+334','из них Торг +235','w'],['Налоги не в срок','49','Торг 33, Строй 16','r']],
+ ct:'Рост дебиторки в III кв., млн ₽',ch:()=>bars([...C].sort((a,b)=>(b[5]-b[4])-(a[5]-a[4])).map(d=>({l:N(d[0]),b:[{v:d[5]-d[4],c:d[0]=='Вектор-Торг'?'r':'a'}]})),[['a','Рост ДЗ'],['r','Вектор-Торг']]),
+ c:['Рост выручки не стал деньгами: выручка +288, а поступления ниже выручки на 334. '+ref('e1'),'235 из 334 — Вектор-Торг: ДЗ выросла с 95 до 330. '+ref('e2'),'65 % ДЗ Торга (≈214,5 млн) — Меридиан; с июля ему дана отсрочка 90 дней вместо 30. <i>Вероятная причина</i>: совпадение по времени и доле, прямого подтверждения нет. '+ref('e2','e7'),'Вектор-Строй: ДЗ 120 → 195, основной заказчик тот же. Доля Меридиана в данных не указана. '+ref('e2','e7'),'Не в срок уплачено: Торг 33 из 74, Строй 16 из 46. Остальные — в срок. '+ref('e3'),'Платёж Вектор-Пром (38 млн, отсрочка 2025 г.) был плановым и уплачен в срок; на нехватку он не влиял. '+ref('e5')],
+ dq:[DQ_AG,DQ_LG],con:CON1,
+ vars:[{k:'tb',label:'Только Торг и Строй',kw:/торг|строй|только/i,r:'Оставила Вектор-Торг и Вектор-Строй: здесь вся недоплата налогов и все пени.',o:{s:'Торг и Строй: из 1 230 млн ₽ выручки получено 920 (75 %). Здесь вся недоплата налогов (49 млн ₽) и все пени (2,7 млн ₽).',k:[['Выручка','1 230','Торг 825, Строй 405'],['Поступления','920','75 % от выручки'],['Рост ДЗ','+310','Торг +235, Строй +75','w'],['Налоги не в срок','49','пени 2,7','r']],ct:'Выручка и поступления, III кв., млн ₽',ch:()=>bars([D[1],D[4]].map(d=>({l:N(d[0]),b:[{v:d[2],c:'b',t:'выручка '+d[2]},{v:d[3],c:'a',t:'поступления '+d[3]}]})),[['b','Выручка'],['a','Поступления']])}},
+ {k:'tax',label:'Налоговый график платежей',kw:/налог|плат/i,r:'Показала налоги к уплате и уплаченные в срок по компаниям.',o:{s:'К уплате за III кв. (без Агро) 268 млн ₽, в срок уплачено 219. Не хватило только у Торга (41 из 74) и Строя (30 из 46).',ct:'Налоги к уплате и уплачено в срок, млн ₽',ch:()=>bars(C.map(d=>({l:N(d[0]),b:[{v:d[7],c:'b',t:'к уплате '+d[7]},{v:d[8],c:d[7]>d[8]?'r':'a',t:'в срок '+d[8]}]})),[['b','К уплате'],['a','В срок'],['r','В срок, с недоплатой']])}}]},
+{q:'Какая компания группы больше всех нарастила налоговую нагрузку в III квартале?',t:'Рост налоговой нагрузки',s:'Вектор-Торг: налоги выросли на 14 млн ₽ (+23 %, с 60 до 74). У Вектор-Пром рост в отчёте больше (+42), но 38 млн — разовое плановое погашение отсрочки 2025 года; без него +4 (+6 %).',
+ k:[['Вектор-Торг','+14','+23 %, 60 → 74'],['Вектор-Пром, без разового','+4','+6 %, 70 → 74'],['Группа, без Агро и разового','+25','+12 %, 205 → 230'],['Пром в отчёте','+42','включая 38 разового','w']],
+ ct:'Рост налогов к уплате, III кв. к II кв., млн ₽',ch:()=>bars([{l:'Торг',b:[{v:14,c:'r'}]},{l:'Пром',b:[{v:4,c:'a',t:'4 (без разового)'},{v:42,c:'h',t:'42 в отчёте, 38 — разовый платёж'}]},{l:'Строй',b:[{v:4,c:'a'}]},{l:'Логистик',b:[{v:2,c:'a'}]},{l:'Сервис',b:[{v:1,c:'a'}]}],[['r','Лидер роста'],['a','Рост'],['h','С разовым платежом Пром']],42),
+ c:['Налоги Торга: 60 → 74, +14 млн (+23 %) — наибольший рост среди сопоставимых. '+ref('e5'),'Налоги Пром формально +42, но 38 млн — запланированное разовое погашение отсрочки, нагрузку оно не отражает. '+ref('e5'),'Доля налогов в выручке у Торга снизилась (9,8 % → 9,0 %): налоги растут медленнее выручки (+35 %). '+ref('e5','e6'),'Вектор-Агро исключена: налоги за 2 месяца против квартала. '+ref('e8')],
+ dq:[DQ_AG,'<b>Вектор-Пром</b> — разовый платёж 38 млн ₽ вычтен из базового сравнения. '+ref('e5')],
+ vars:[{k:'one',label:'С разовым платежом Пром',kw:/разов|пром|с учет/i,r:'Вернула разовый платёж в расчёт — как в отчёте.',o:{s:'С учётом разового платежа лидер — Вектор-Пром: +42 млн ₽ (+60 %). Но 38 млн — запланированное погашение отсрочки 2025 года, нагрузку оно не отражает.',k:[['Вектор-Пром','+42','+60 %, 70 → 112','w'],['Вектор-Торг','+14','+23 %'],['Группа, без Агро','+63','+31 %, 205 → 268'],['Разовый платёж','38','плановый, в авг.']],dq:[DQ_AG,'<b>Вектор-Пром</b> — в расчёт включён разовый платёж 38 млн ₽: показатель не отражает рост нагрузки. '+ref('e5')]}},
+ {k:'sh',label:'Нагрузка как доля выручки',kw:/доля|процент|%|выруч/i,r:'Пересчитала в долю налогов в выручке, без разового платежа Пром.',o:{s:'По доле налогов в выручке больше всех выросла Вектор-Сервис (+0,8 п.п.) и Вектор-Строй (+0,6 п.п.). У Вектор-Торг доля снизилась (−0,9 п.п.).',k:[['Вектор-Сервис','+0,8 п.п.','9,4 % → 10,2 %'],['Вектор-Строй','+0,6 п.п.','10,8 % → 11,4 %'],['Вектор-Торг','−0,9 п.п.','9,8 % → 9,0 %'],['Пром, без разового','+0,1 п.п.','8,5 % → 8,6 %']],ct:'Налоги / выручка, %',ch:()=>bars(C.map(d=>({l:N(d[0]),b:[{v:d[6]/d[1]*100,c:'b',t:'II кв. '+f(Math.round(d[6]/d[1]*1000)/10)+' %'},{v:(d[7]-(d[0]=='Вектор-Пром'?38:0))/d[2]*100,c:'a',t:'III кв. '+f(Math.round((d[7]-(d[0]=='Вектор-Пром'?38:0))/d[2]*1000)/10)+' %'}]})),[['b','II кв.'],['a','III кв.']],14)}}]},
+{q:'Сравни выручку группы за II и III кварталы.',t:'Выручка II и III кварталов',s:'Выручка группы без Вектор-Агро выросла с 2 135 до 2 423 млн ₽: +288 (+13,5 %). Три четверти роста — Вектор-Торг (+215, +35 %).',
+ k:[['II кв., без Агро','2 135','млн ₽'],['III кв., без Агро','2 423','млн ₽'],['Изменение','+288','+13,5 %'],['Вектор-Агро','не сопост.','2 мес. против 3','w']],
+ ct:'Выручка по компаниям, млн ₽',ch:()=>bars(C.map(d=>({l:N(d[0]),b:[{v:d[1],c:'b',t:'II кв. '+d[1]},{v:d[2],c:'a',t:'III кв. '+d[2]}]})),[['b','II кв.'],['a','III кв.']]),
+ c:['Выручка группы без Агро: 2 135 → 2 423, +288 (+13,5 %). '+ref('e6'),'Вектор-Торг даёт 215 из 288 прироста (75 %): 610 → 825, +35 %. '+ref('e6'),'Рост Торга сопровождается ростом ДЗ на 235 — см. вопрос про нехватку средств. '+ref('e2'),'Вектор-Агро в сравнение не включена: в III кв. только 2 месяца (115 против 160 за квартал). '+ref('e8')],
+ dq:[DQ_AG,DQ_LG],
+ vars:[{k:'tr',label:'Только торговые компании',kw:/торгов|опт|только/i,r:'Оставила торговые компании группы: это Вектор-Торг (оптовая торговля).',o:{s:'Торговая компания группы одна — Вектор-Торг: выручка выросла с 610 до 825 млн ₽ (+215, +35 %).',k:[['II кв.','610','млн ₽'],['III кв.','825','млн ₽'],['Изменение','+215','+35,2 %'],['Доля в росте группы','75 %','215 из 288']],ct:'Выручка Вектор-Торг, млн ₽',ch:()=>bars([{l:'Торг',b:[{v:610,c:'b',t:'II кв. 610'},{v:825,c:'a',t:'III кв. 825'}]}],[['b','II кв.'],['a','III кв.']]),dq:[DQ_AG]}},
+ {k:'ag',label:'Включить Агро как в отчёте',kw:/агро|вклю|как в отч/i,r:'Включила Вектор-Агро с неполными данными. Сравнение несопоставимо, смотрите предупреждение.',o:{s:'Как в отчёте, с неполными данными Агро: 2 295 → 2 538 млн ₽, +243 (+10,6 %). Рост занижен на 45 млн: у Агро в III кв. только июль–август.',k:[['II кв., все 6','2 295','млн ₽'],['III кв., все 6','2 538','млн ₽'],['Изменение','+243','+10,6 %, занижено','w'],['Эффект Агро','−45','160 → 115, 2 мес.','w']],dq:['<b>Несопоставимо:</b> Вектор-Агро за III кв. — только июль–август. Итог занижен. '+ref('e8')]}}]},
+{q:'Сколько пеней заплатила группа в III квартале и из-за чего?',t:'Пени за III квартал',s:'Пени за III квартал — 2,7 млн ₽: Вектор-Торг 1,9 и Вектор-Строй 0,8. Причина — налоги уплачены в срок не полностью (недоплата 33 и 16 млн ₽). По Вектор-Агро данных за сентябрь нет, итог может быть выше.',
+ k:[['Пени, 5 компаний','2,7','млн ₽','r'],['Вектор-Торг','1,9','недоплата 33 из 74'],['Вектор-Строй','0,8','недоплата 16 из 46'],['Вектор-Агро','нет данных','0* — нет сентября','w']],
+ ct:'Пени по компаниям, млн ₽',ch:()=>bars(C.map(d=>({l:N(d[0]),b:[{v:d[9],c:d[9]?'r':'b',t:f(d[9])}]})).sort((a,b)=>b.b[0].v-a.b[0].v),[['r','Пени']],2)+'<div style="margin-top:10px">'+tbl(['Компания','К уплате','В срок','Не в срок','Пени'],[D[1],D[4]].map(d=>[d[0],d[7],d[8],d[7]-d[8],f(d[9])]))+'</div>',
+ c:['Пени: Торг 1,9 + Строй 0,8 = 2,7 млн ₽; у Пром, Логистик и Сервис — 0. '+ref('e4'),'Из-за чего: налоги уплачены в срок не полностью — Торг 41 из 74, Строй 30 из 46. '+ref('e3'),'Почему не хватило денег — рост ДЗ у этих же компаний (+235 и +75), <i>вероятная причина</i>: отсрочка Меридиану. '+ref('e2','e7'),'Вектор-Агро: «0*» — это отсутствие данных за сентябрь, а не подтверждённое отсутствие пеней. '+ref('e4','e8')],
+ dq:[DQ_AG],vars:[{k:'tb',label:'Только Торг',kw:/торг|только/i,r:'Оставила Вектор-Торг.',o:{s:'Вектор-Торг: пени 1,9 млн ₽. Налоги уплачены в срок на 41 из 74 млн ₽ (55 %), не хватило 33. ДЗ при этом выросла с 95 до 330.',k:[['Пени','1,9','млн ₽','r'],['Недоплата в срок','33','из 74 млн ₽'],['ДЗ','330','было 95','w'],['Доля Меридиана в ДЗ','65 %','≈214,5 млн']],ct:'Вектор-Торг, III кв., млн ₽',ch:()=>bars([{l:'К уплате',b:[{v:74,c:'b'}]},{l:'В срок',b:[{v:41,c:'a'}]},{l:'Не в срок',b:[{v:33,c:'r'}]}],[['b','К уплате'],['a','В срок'],['r','Недоплата']])}}]},
+{q:'Есть ли у нас контрагенты, от которых зависят сразу несколько компаний группы?',t:'Зависимость от контрагентов',s:'Да: ООО «Меридиан». На него приходится 65 % дебиторки Вектор-Торг (≈214,5 млн ₽), и он основной заказчик Вектор-Строй. По остальным компаниям данных о покупателях нет, поэтому отсутствие зависимости подтвердить нельзя.',
+ k:[['Компаний с зависимостью','2 из 6','Торг и Строй','r'],['ДЗ Торга на Меридиана','≈214,5','65 % от 330'],['Торг + Строй в ДЗ группы','71 %','525 из 741, без Агро','w'],['Срок отсрочки','90 дн.','было 30, с июля']],
+ ct:'Дебиторка на 30.09.2026, млн ₽',ch:()=>bars([{l:'Торг',b:[{v:214.5,c:'r',t:'Меридиан ≈214,5 (65 %)'},{v:115.5,c:'b',t:'прочие ≈115,5'}]},{l:'Строй',b:[{v:195,c:'h',t:'всего 195, доля Меридиана не указана'}]}],[['r','Меридиан'],['b','Прочие покупатели'],['h','Доля неизвестна']],330),
+ c:['Меридиан — 65 % ДЗ Вектор-Торг (0,65 × 330 ≈ 214,5 млн ₽). '+ref('e2'),'Меридиан — основной заказчик Вектор-Строй (ДЗ 195); точную долю данные не содержат. '+ref('e2','e7'),'С июля срок оплаты Меридиана вырос с 30 до 90 дней — рост ДЗ в обеих компаниях совпадает по времени с этим. <i>Вероятная причина</i>. '+ref('e7'),'Пром, Логистик, Сервис, Агро: данных по покупателям нет — вывод «зависимости нет» сделать нельзя. '+ref('e2')],
+ dq:[DQ_AG,'Данных о составе дебиторки по контрагентам нет ни у одной компании, кроме Торга.'],con:CON1,vars:[]}
+];
+let cur=null,th=[],R=[],decis={};
+const TYP=['Оборотно-сальдовая ведомость по группе','Отчёт о движении денежных средств','Дебиторская задолженность по срокам','Налоговый календарь группы'];
+const M=$('main');
+function nav(w){$('n-home').className=w=='h'?'on':'';$('n-rep').className=w=='r'?'on':''}
+function toast(t){const e=$('ts');e.textContent=t;e.className='toast o';clearTimeout(toast.t);toast.t=setTimeout(()=>e.className='toast',2800)}
+function home(){nav('h');closeDr();M.innerHTML='<h2 style="margin:0 0 4px;font-size:24px">Что вы хотите узнать о группе?</h2><div class="bar"><span class="pill g">Данные на 30.09.2026</span><span class="pill w">Вектор-Агро: только июль–август</span><span class="pill w">Вектор-Логистик: обновлено 12 дней назад</span></div><div class="ask"><input id="hq" placeholder="Задайте вопрос обычными словами" aria-label="Вопрос"><button id="hb">Спросить</button></div><div class="qs">'+Qs.map((q,i)=>'<button class="q" data-q="'+i+'"><b>'+q.t+'</b><span>'+q.q+'</span></button>').join('')+'</div>';
+ M.querySelectorAll('.q').forEach(b=>b.onclick=()=>show(+b.dataset.q));
+ const go=()=>{const t=$('hq').value.toLowerCase();const m=[[/пен/,3],[/контрагент|зависят|покупател|меридиан/,4],[/сравн|выруч/,2],[/нагрузк|больше всех|нарастил/,1],[/почему|не хватил|налог/,0]].find(x=>x[0].test(t));if(m)show(m[1]);else toast('Не узнала вопрос. Выберите один из примеров ниже.')};
+ $('hb').onclick=go;$('hq').onkeydown=e=>{if(e.key=='Enter')go()}}
+function ov(q,v){const base={s:q.s,k:q.k,ct:q.ct,ch:q.ch,c:q.c,dq:q.dq,con:q.con};const x=q.vars.find(a=>a.k==v);return x?Object.assign({},base,x.o):base}
+function show(qi,v,ri){const q=Qs[qi];cur={qi,v:v||null,ri:ri==null?-1:ri};if(ri==null||ri<0){th=[{w:'u',h:q.q},{w:'s',h:'Ответ готов. Уточните: '+(q.vars.length?'выберите вариант или напишите своими словами.':'доступно только чтение, уточнений для этого вопроса пока нет.')}]}render()}
+function render(){nav(cur.ri>=0?'r':'h');const q=Qs[cur.qi],a=ov(q,cur.v),rep=cur.ri>=0?R[cur.ri]:null;
+ M.innerHTML='<div class="tb"><button class="sec sm" id="bk">Назад</button><h2>'+q.t+(rep?' <span class="pill g">Сохранённый отчёт</span>':'')+'</h2>'+(rep?'<button class="sec" id="up">Обновить данные</button><button class="sec" id="sh">Передать коллегам</button>':'<button id="sv">Сохранить как отчёт</button>')+'</div>'+
+ '<div class="cols"><div class="left"><div class="card ans">'+a.s+'</div>'+(a.dq&&a.dq.length?'<div class="dq">'+a.dq.map(x=>'<div>⚠ '+x+'</div>').join('')+'</div>':'')+
+ '<div class="kp">'+a.k.map(k=>'<div class="k '+(k[3]?'k'+k[3]:'')+'"><i>'+k[0]+'</i><strong>'+k[1]+'</strong><small>'+k[2]+'</small></div>').join('')+'</div>'+
+ '<div class="card"><h3>'+a.ct+'</h3>'+a.ch()+'</div><div class="card"><h3>Выводы и на чём они основаны</h3><ol class="c">'+a.c.map(x=>'<li>'+x+'</li>').join('')+'</ol></div>'+
+ (a.con?'<div class="con"><h3>'+a.con.h+'</h3>'+a.con.items.map((it,i)=>{const id=cur.qi+'_'+i,d=decis[id];return '<div class="it"><b>'+it[0]+'</b><small>'+it[1]+'</small><small>'+it[2]+'</small><div style="margin-top:6px">'+ref(...it[3])+(d?' <span class="pill '+(d=='y'?'g':'')+'">'+(d=='y'?'В работе':'Не актуально')+'</span>':' <button class="sec sm" data-d="y'+id+'">В работу</button> <button class="sec sm" data-d="n'+id+'">Не актуально</button>')+'</div></div>'}).join('')+'</div>':'')+
+ '</div><div class="right"><div class="chat"><h3>Уточнить</h3><div class="th" id="th">'+th.map(m=>'<div class="m '+m.w+'">'+m.h+'</div>').join('')+'</div>'+(q.vars.length?'<div class="chips">'+q.vars.map(x=>'<span class="chip" tabindex="0" data-v="'+x.k+'">'+x.label+'</span>').join('')+(cur.v?'<span class="chip" tabindex="0" data-v="">Сбросить</span>':'')+'</div>':'')+'<div class="ask"><input id="ci" placeholder="Например: только торговые" aria-label="Уточнение"><button class="sm" id="cb">Отправить</button></div></div></div></div>';
+ const t=$('th');t.scrollTop=t.scrollHeight;
+ $('bk').onclick=()=>cur.ri>=0?reps():home();
+ if(rep){$('up').onclick=()=>{rep.upd='18.12.2026, '+new Date().toTimeString().slice(0,5);toast('Отчёт обновлён. Предупреждения о данных сохранены.')};$('sh').onclick=()=>toast('Ссылка скопирована. Доступ: '+rep.ac)}else $('sv').onclick=openSave;
+ M.querySelectorAll('.ref').forEach(r=>{r.onclick=()=>openDr(r.dataset.e);r.onkeydown=e=>{if(e.key=='Enter')openDr(r.dataset.e)}});
+ M.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{decis[b.dataset.d.slice(1)]=b.dataset.d[0];render()});
+ M.querySelectorAll('.chip').forEach(c=>{c.onclick=()=>refine(c.dataset.v);c.onkeydown=e=>{if(e.key=='Enter')refine(c.dataset.v)}});
+ const sd=()=>{const v=$('ci').value.trim();if(!v)return;const x=q.vars.find(a=>a.kw.test(v));th.push({w:'u',h:v});if(x){th.push({w:'s',h:x.r});cur.v=x.k}else th.push({w:'s',h:'Пока не поняла уточнение. '+(q.vars.length?'Доступно: '+q.vars.map(a=>'«'+a.label+'»').join(', ')+'.':'Для этого вопроса уточнений пока нет.')});render()};
+ $('cb').onclick=sd;$('ci').onkeydown=e=>{if(e.key=='Enter')sd()}}
+function refine(k){const q=Qs[cur.qi];if(!k){th.push({w:'u',h:'Сбросить уточнение'},{w:'s',h:'Вернула исходный ответ.'});cur.v=null}else{const x=q.vars.find(a=>a.k==k);th.push({w:'u',h:x.label},{w:'s',h:x.r});cur.v=k}render()}
+function openDr(k){const e=EV[k];$('dr').innerHTML='<button class="sec sm x" id="dx">Закрыть</button><h3>'+e.t+'</h3><p><span class="pill '+e.tag[1]+'">'+e.tag[0]+'</span></p><p style="color:var(--mut);font-size:13px">Источник: '+(k=='e7'?'дополнительные сведения к заданию':SRC)+'</p>'+e.body;$('dr').className='dr o';$('dx').onclick=closeDr;$('dx').focus()}
+function closeDr(){$('dr').className='dr'}
+function openSave(){const a=Qs[cur.qi];$('s-name').value=a.t+(cur.v?' ('+a.vars.find(x=>x.k==cur.v).label.toLowerCase()+')':'')+', III кв. 2026';$('md').className='md o';$('s-name').focus()}
+$('s-x').onclick=()=>$('md').className='md';
+$('s-ok').onclick=()=>{R.push({n:$('s-name').value||'Без названия',qi:cur.qi,v:cur.v,upd:'18.12.2026, '+new Date().toTimeString().slice(0,5),fr:$('s-fr').value,ac:$('s-ac').value});$('md').className='md';closeDr();reps();toast('Отчёт сохранён в «Аналитические отчёты»')};
+function reps(){nav('r');closeDr();const warn=i=>{const a=ov(Qs[R[i].qi],R[i].v);return a.dq&&a.dq.length?'<span class="pill w">Есть предупреждения</span>':'<span class="pill g">Актуален</span>'};
+ M.innerHTML='<h2 style="margin:0 0 14px;font-size:24px">Отчёты</h2><div class="card"><h3>Аналитические (новые)</h3>'+(R.length?tbl(['Название','Вопрос','Обновлён','Доступ','Данные',''],R.map((r,i)=>['<b>'+r.n+'</b>',Qs[r.qi].t,r.upd,r.ac,warn(i),'<button class="sec sm" data-r="'+i+'">Открыть</button>'])):'<div class="empty">Пока пусто. Задайте вопрос и сохраните ответ как отчёт.</div>')+'</div><div class="card"><h3>Типовые</h3>'+tbl(['Название','Периодичность','Обновлён'],TYP.map(t=>[t,'Ежемесячно','30.09.2026']))+'</div>';
+ M.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const r=R[+b.dataset.r];th=[{w:'u',h:Qs[r.qi].q},{w:'s',h:'Сохранённый ответ. Можно уточнить, при сохранении создаётся новая версия.'}];cur={qi:r.qi,v:r.v,ri:+b.dataset.r};render()})}
+$('n-home').onclick=home;$('n-rep').onclick=reps;home();
+</script></body></html>
